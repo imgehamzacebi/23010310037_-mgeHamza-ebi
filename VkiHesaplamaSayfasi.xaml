@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev.VkiHesaplamaSayfasi"
+             Title="Vücut Kitle İndeksi">
+
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+        <Label Text="VKİ Hesaplama"
+               FontSize="32"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label x:Name="labelKilo" Text="Kilonuz (kg): 70" FontSize="Medium" />
+        <Slider x:Name="sliderKilo"
+                Minimum="30"
+                Maximum="200"
+                Value="70"
+                ValueChanged="Slider_ValueChanged" />
+        <Label x:Name="labelBoy" Text="Boyunuz (cm): 170" FontSize="Medium" />
+        <Slider x:Name="sliderBoy"
+                Minimum="100"
+                Maximum="250"
+                Value="170"
+                ValueChanged="Slider_ValueChanged" />
+        <Frame Padding="20" Margin="0,30,0,0" BorderColor="Gray">
+            <VerticalStackLayout Spacing="10">
+                <Label x:Name="labelVkiSonuc"
+                       Text="VKİ: -"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+                <Label x:Name="labelVkiDurum"
+                       Text="Durumunuz"
+                       FontSize="18"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Frame>
+
+    </VerticalStackLayout>
+</ContentPage>

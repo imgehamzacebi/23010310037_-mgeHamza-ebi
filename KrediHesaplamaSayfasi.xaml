@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev.KrediHesaplamaSayfasi"
+             Title="Kredi Hesaplama">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="15">
+
+            <Label Text="Kredi Türü Seçin:" FontSize="Medium" />
+            <Picker x:Name="pickerKrediTuru" Title="Kredi Türü">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>İhtiyaç Kredisi</x:String>
+                        <x:String>Taşıt Kredisi</x:String>
+                        <x:String>Konut Kredisi</x:String>
+                        <x:String>Ticari Kredi</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
+
+            <Label Text="Kredi Tutarı (TL):" FontSize="Medium" />
+            <Entry x:Name="entryTutar"
+                   Placeholder="Örn: 10000"
+                   Keyboard="Numeric" />
+
+            <Label Text="Aylık Faiz Oranı (%):" FontSize="Medium" />
+            <Entry x:Name="entryFaizOrani"
+                   Placeholder="Örn: 1.39"
+                   Keyboard="Numeric" />
+
+            <Label x:Name="labelVade" Text="Vade (Ay): 12" FontSize="Medium" />
+            <Slider x:Name="sliderVade"
+                    Minimum="1"
+                    Maximum="120"
+                    Value="12"
+                    ValueChanged="sliderVade_ValueChanged" />
+            <Button x:Name="btnHesapla"
+                    Text="Hesapla"
+                    FontAttributes="Bold"
+                    Clicked="btnHesapla_Clicked" />
+            <Label x:Name="labelSonucAylikTaksit" Text="Aylık Taksit:" FontSize="Medium" FontAttributes="Bold" />
+            <Label x:Name="labelSonucToplamOdeme" Text="Toplam Ödeme:" FontSize="Medium" />
+            <Label x:Name="labelSonucToplamFaiz" Text="Toplam Faiz:" FontSize="Medium" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="GorselProgramlamaOdev.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:GorselProgramlamaOdev"
+    Shell.FlyoutBehavior="Flyout">
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid ColumnDefinitions="Auto, *" ColumnSpacing="15" Padding="20,15">
+
+                <Image Source="{Binding FlyoutIcon}"
+                       HeightRequest="25"
+                       WidthRequest="25"
+                       VerticalOptions="Center" />
+
+                <Label Grid.Column="1"
+                       Text="{Binding Title}"
+                       FontAttributes="Bold"
+                       VerticalTextAlignment="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <ShellContent
+        Title="Ana Sayfa"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage"
+        Icon="icon_home.png" />
+    <ShellContent
+        Title="Kredi Hesaplama"
+        ContentTemplate="{DataTemplate local:KrediHesaplamaSayfasi}"
+        Route="KrediHesaplamaSayfasi"
+        Icon="icon_kredi.png" />
+    <ShellContent
+        Title="Vücut Kitle İndeksi"
+        ContentTemplate="{DataTemplate local:VkiHesaplamaSayfasi}"
+        Route="VkiHesaplamaSayfasi"
+        Icon="icon_vki.png" />
+    <ShellContent
+        Title="Renk Seçici"
+        ContentTemplate="{DataTemplate local:RenkSeciciSayfasi}"
+        Route="RenkSeciciSayfasi"
+        Icon="icon_renk.png" />
+</Shell>
